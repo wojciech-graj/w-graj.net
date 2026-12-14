@@ -12,6 +12,6 @@ See <a href=\"/license\">LICENSE</a> for copying conditions.
       "<nav>
 <a class=\"name\" href=\"http://w-graj.net\">Wojciech Graj</a>
 <a class=\"github-link\" href=\"https://github.com/wojciech-graj\">
-<img src=\"/github-mark.svg\" alt=\"github-mark.svg\" class=\"github-mark\" viewBox=\"0 0 98 96\"/>
+<img src=\"/github-mark.svg\" alt=\"GitHub profile\" class=\"github-mark\" viewBox=\"0 0 98 96\"/>
 </a>
 </nav>"))))))
