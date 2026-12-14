@@ -34,7 +34,7 @@ In addition to that, you'll need to make sure the D-Bus connection can be establ
 
 If your docker image doesn't support this, you can add the following snippet to it, or consult [[https://code.visualstudio.com/remote/advancedcontainers/add-nonroot-user][the Visual Studio docs]] for more details. This is already in-place for all Microsoft-supplied devcontainer images.
 
-#+CAPTION: From https://code.visualstudio.com/remote/advancedcontainers/add-nonroot-user
+#+CAPTION: [[https://code.visualstudio.com/remote/advancedcontainers/add-nonroot-user][Dockerfile that configures UID and GID]]. © Microsoft Corporation, licensed under the MIT license.
 #+BEGIN_SRC dockerfile
 ARG USERNAME=user-name-goes-here
 ARG USER_UID=1000
