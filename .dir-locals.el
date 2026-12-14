@@ -10,7 +10,7 @@ See <a href=\"/license\">LICENSE</a> for copying conditions.
     .
     (("en"
       "<nav>
-<a class=\"name\" href=\"http://w-graj.net\">Wojciech Graj</a>
+<a class=\"name\" href=\"/\">Wojciech Graj</a>
 <a class=\"github-link\" href=\"https://github.com/wojciech-graj\">
 <img src=\"/github-mark.svg\" alt=\"GitHub profile\" class=\"github-mark\" viewBox=\"0 0 98 96\"/>
 </a>
