@@ -90,6 +90,8 @@ docker run \
 	...
 #+END_SRC
 
+If your container engine enforces SELinux, either add the ~--security-opt label=disable~ flag to the ~docker run~ invocation, or add ~"securityOpt": ["label=disable"]~ to the devcontainer configuration.
+
 * Login
 
 The initial login can be performed either on the host or inside the container by running the following command.
@@ -101,3 +103,9 @@ cargo login --registry <name>
 * Conclusion
 
 And that's it, no more awkward environment variables, and cargo authentication should [[https://youtu.be/aAwaxTGnkSk][just work]] securely and seamlessly inside your container.
+
+-----
+
+* Revision history
+*** 2026-12-14
+- Add SELinux note
