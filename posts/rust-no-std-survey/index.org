@@ -44,7 +44,7 @@ An automated survey of such a large number of crates makes it impossible to cons
 
 Ignoring of some crates means that there's significant uncertainty in the data, and while an effort was made to attempt to remedy the most common reasons for ignoring them, certain factors like compiling for the wrong target or the lack of certain tools at build time were not feasible to remedy at scale.
 
-When analyzing the specific causes on incompatibility, 5.50% of all incompatible ~no-std~ crates had the cause of their failure to compile categorized as "Other". While overarching categories of errors could be found for the majority of failures, it was impractical to try to split the remainder further. This does however mean that a subset of these may be false-positives.
+When analyzing the specific causes of incompatibility, 5.50% of all incompatible ~no-std~ crates had the cause of their failure to compile categorized as "Other". While overarching categories of errors could be found for the majority of failures, it was impractical to try to split the remainder further. This does however mean that a subset of these may be false-positives.
 
 A best-effort manual inspection was performed over the compilation error logs for a subset of the crates, and didn't result in the identification of a large number of misidentified crates.
 

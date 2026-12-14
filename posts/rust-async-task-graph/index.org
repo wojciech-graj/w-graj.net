@@ -24,7 +24,7 @@ B -up-> A
 #+RESULTS:
 [[file:polytree.svg]]
 
-Let's model the tasks as the following code, where each task is a struct with an async funtion ~task~.
+Let's model the tasks as the following code, where each task is a struct with an async function ~task~.
 
 #+BEGIN_SRC rust
 struct A;

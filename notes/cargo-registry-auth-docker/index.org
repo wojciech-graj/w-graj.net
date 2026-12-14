@@ -1,7 +1,7 @@
 #+TITLE: Cargo Registry Authentication in Docker Containers
 #+DATE: 2026-02-20
 
-I recently found myself wanting to use a private cargo registry to build something in a docker container, and noticed a lack of resources (apart from [[https://users.rust-lang.org/t/cargo-registry-authentication-within-docker-container/105014][a sad unresolved forum post]]) on how to securely share an authentication token from the host machine into the container, for cargo to use. The straightforward solution is to pass the token as the environment variable ~CARGO_REGISTRIES_<name>_TOKEN~, but this is neither particularly secure nor friction-less, hence we'll use [[https://gitlab.gnome.org/GNOME/libsecret][libsecret]] through D-Bus and assume a Linux host.
+I recently found myself wanting to use a private cargo registry to build something in a docker container, and noticed a lack of resources (apart from [[https://users.rust-lang.org/t/cargo-registry-authentication-within-docker-container/105014][a sad unresolved forum post]]) on how to securely share an authentication token from the host machine into the container, for cargo to use. The straightforward solution is to pass the token as the environment variable ~CARGO_REGISTRIES_<name>_TOKEN~, but this is neither particularly secure nor frictionless, hence we'll use [[https://gitlab.gnome.org/GNOME/libsecret][libsecret]] through D-Bus and assume a Linux host.
 
 * Project config
 

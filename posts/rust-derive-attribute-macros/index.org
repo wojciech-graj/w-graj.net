@@ -118,7 +118,7 @@ Yet relatively few crates have attempted to switch to expressions that aren't wr
 
 * Documentation
 ** Where even are the docs?
-While the documentation for Rust crates is generally excellent, attribute macros have always been a pain point due to the lack of a standardized location for their documentation. Listed below are the most common locations for attribute documentation
+While the documentation for Rust crates is generally excellent, attribute macros have always been a pain point due to the lack of a standardized location for their documentation. Listed below are the most common locations for attribute documentation.
 - A separate module ([[https://docs.rs/strum/0.26.3/strum/additional_attributes/index.html][~strum::additional_attributes~]], [[https://docs.rs/clap/4.5.20/clap/_derive/index.html][~clap::_derive~]], [[https://docs.rs/deku/0.18.1/deku/attributes/index.html][~deku::attributes~]]). The lack of a standardized name for this module means that a user has to spend time searching for the relevant module.
 - The main documentation page ([[https://docs.rs/thiserror/1.0.65/thiserror/][~thiserror~]], [[https://docs.rs/prost/0.13.3/prost/][~prost~]]). Unless the crate is very simple, this can clutter the page and make things difficult to find.
 - Derive macro documentation ([[https://docs.rs/derive_more/1.0.0/derive_more/derive.Debug.html][~derive_more::Debug~]], [[https://docs.rs/serde_with/3.11.0/serde_with/attr.skip_serializing_none.html][~serde_with::skip_serializing_none~]]). This is typically the best approach for a single macro, however if multiple macros share the same attributes, they'll both have to share the exact same rustdoc unless you copy-paste the same attribute descriptions for each one.
@@ -150,7 +150,7 @@ enum Enum {
 * A modest proposal
 I don't claim to have all the answers, and there likely isn't an objectively best way to format attribute macros, but based on the above reasoning and examples I would suggest trying to follow the following guidelines.
 - Utilize namespacing: ~#[crate(...)]~, ~#[trait(...)]~, ~#[struct(...)]~ instead of ~#[...]~.
-- Use each type of meta for its intended purpose: ~#[ns(boolean_toggle)]~, ~#[ns(option = "...")]~, ~#[ns(x = "...", needs_x = "...")]~ ~#[ns(list(a, b, c))]~, ~#[ns(function(arg1, arg2))]~.
+- Use each type of meta for its intended purpose: ~#[ns(boolean_toggle)]~, ~#[ns(option = "...")]~, ~#[ns(x = "...", needs_x = "...")]~, ~#[ns(list(a, b, c))]~, ~#[ns(function(arg1, arg2))]~.
 - Allow multiple items in the same attribute: ~#[ns(option1 = "...", option2 = "...")]~.
 - Avoid excessive nesting.
 - Don't wrap expressions in strings: ~#[ns(option = f(1, 2) + 3)]~ instead of ~#[ns(option = "f(1, 2) + 3")]~.
