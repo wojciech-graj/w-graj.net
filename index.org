@@ -25,6 +25,7 @@ __attribute__((section(".text#")))main[]={0xf358d48,184<<24,
 
 ** Notes
 - [[./notes/cargo-registry-auth-docker][[2026-02-20] Cargo Registry Authentication in Docker Containers]]
+- [[./notes/gtk4-scroll-disable][[2026-12-14] Disabling scroll for GtkSpinButton / GtkScale]]
 
 * Projects
 ** Standalone Programs

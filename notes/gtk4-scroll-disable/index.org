@@ -1,0 +1,42 @@
+#+TITLE: Disabling scroll for GtkSpinButton / GtkScale
+#+DATE: 2026-12-14
+
+GTK 4 has a fun quirk[fn:: Or a [[https://xkcd.com/1172/][feature]], judging by [[https://gitlab.gnome.org/GNOME/gtk/-/work_items/3092][how eager the maintainers are to fix this]].] wherein certain widgets like [[https://docs.gtk.org/gtk4/class.SpinButton.html][~GtkSpinButton~]] [fn:: The affected widgets are: [[https://docs.gtk.org/gtk4/class.SpinButton.html][~GtkSpinButton~]], [[https://docs.gtk.org/gtk4/class.Scale.html][~GtkScale~]], [[https://docs.gtk.org/gtk4/class.Calendar.html][~GtkCalendar~]], [[https://docs.gtk.org/gtk4/class.ScaleButton.html][~GtkScaleButton~]], [[https://docs.gtk.org/gtk4/class.ComboBox.html][~GtkComboBox~]], and [[https://docs.gtk.org/gtk4/class.VolumeButton.html][~GtkVolumeButton~]], as of GTK 4.24.] allow you to scroll to change their value. So far so reasonable... until you embed such a widget within a [[https://docs.gtk.org/gtk4/class.ScrolledWindow.html][~GtkScrolledWindow~]]. If your mouse is hovered over the [[https://docs.gtk.org/gtk4/class.SpinButton.html][~GtkSpinButton~]] while you scroll, the [[https://docs.gtk.org/gtk4/class.SpinButton.html][~GtkSpinButton~]] will have its value accidentally changed instead of scrolling the window.
+
+[[https://stackoverflow.com/a/77268742][Forum]] [[https://stackoverflow.com/a/77268812][posts]] suggest adding a new [[https://docs.gtk.org/gtk4/class.EventController.html][~GtkEventController~]] to the widget with a callback that consumes the event, but that will make the area of the widget into a zone where scroll events do nothing, instead of affecting ancestor widgets.
+
+Instead, we can just disable the widget's scroll event controller by setting its propagation phase to [[https://docs.gtk.org/gtk4/enum.PropagationPhase.html#none][~GTK_PHASE_NONE~]], while allowing propagation to continue. This can be implemented in C as follows:
+
+#+BEGIN_SRC c
+void disable_scroll(GtkWidget *widget)
+{
+	g_autoptr(GListModel)
+		controllers = gtk_widget_observe_controllers(widget);
+
+	const guint len = g_list_model_get_n_items(controllers);
+
+	for (guint i = 0; i < len; i++) {
+		g_autoptr(GObject)
+			controller = g_list_model_get_object(controllers, i);
+		if (GTK_IS_EVENT_CONTROLLER_SCROLL(controller))
+			gtk_event_controller_set_propagation_phase(
+				GTK_EVENT_CONTROLLER(controller),
+				GTK_PHASE_NONE);
+	}
+}
+#+END_SRC
+
+Or in Rust:
+
+#+BEGIN_SRC rust
+fn disable_scroll(widget: impl IsA<Widget>) {
+    for controller in widget.observe_controllers().into_iter().flatten() {
+        let Ok(scroll) = controller.downcast::<EventControllerScroll>() else {
+            continue;
+        };
+        scroll.set_propagation_phase(PropagationPhase::None);
+    }
+}
+#+END_SRC
+
+Note that the docs caution against using [[https://docs.gtk.org/gtk4/method.Widget.observe_controllers.html][~gtk_widget_observe_controllers~]], claiming that "Calling this function will enable extra internal bookkeeping to track controllers and emit signals on the returned listmodel. It may slow down operations a lot." The ~GListModel~ of controllers is freed at the end of this function, [[https://github.com/GNOME/gtk/blob/09b18c3fcb40f9ded12f38c74918416381866a23/gtk/gtkwidget.c#L12391-L12397][thus disabling the bookkeeping]], with negligible performance impact.
