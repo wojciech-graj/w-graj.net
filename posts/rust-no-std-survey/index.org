@@ -151,9 +151,9 @@ And who knows, maybe in a few years we'll be able to perform this experiment aga
 -----
 
 * Revision history
+*** 2026-12-14
+- Correct failure reason for ~palette~ crate again.
 *** 2026-08-24
 - Mention if crates on the worst offenders list have been fixed.
 *** 2026-08-23
 - Correct failure reason for ~palette~ crate.
-*** 2026-12-14
-- Correct failure reason for ~palette~ crate again.
