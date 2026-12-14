@@ -50,6 +50,8 @@ __attribute__((section(".text#")))main[]={0xf358d48,184<<24,
 - [[https://github.com/wojciech-graj/pyTermGL][pyTermGL]] - Python bindings for TermGL
 - [[https://github.com/wojciech-graj/libSATCAT][libSATCAT]] - Satellite Catalogue (SATCAT) parser and validator
 - [[https://github.com/wojciech-graj/ethertype-rs][ethertype-rs]] - IEEE 802 EtherType values in Rust
+- [[https://github.com/wojciech-graj/nicenum][nicenum]] - Nice Numbers for Graph Labels by Paul S. Heckbert from Graphics Gems, Academic Press, 1990.
+- [[https://github.com/wojciech-graj/designated-initializer-rs][designated-initializer-rs]] - C99-style array initialization in Rust
 
 ** Games
 - [[https://github.com/wojciech-graj/Wolf-80][Wolf-80]] - A 3D Raycast FPS Game on the TIC-80
